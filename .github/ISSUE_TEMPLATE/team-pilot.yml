@@ -1,0 +1,32 @@
+name: Team pilot request
+description: Request a founding SkillCanary Team pilot
+title: "Team pilot: "
+labels: ["team-pilot"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for your interest. Share only information you are comfortable making public. We will move billing and private details to a private thread after a fit check."
+  - type: input
+    id: team
+    attributes:
+      label: Team size and roles
+      placeholder: "e.g. 8 platform engineers, 3 skill authors"
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What do you want to gate?
+      placeholder: "Agent skills, plugins, internal prompt packs, subagents..."
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Desired start
+      options:
+        - This month
+        - Next quarter
+        - Exploring
+    validations:
+      required: true

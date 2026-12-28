@@ -1,0 +1,40 @@
+{
+  "name": "skillcanary",
+  "version": "0.1.0",
+  "description": "Local-first release checks for AI agent skills.",
+  "homepage": "https://mtcs9918.github.io/skillcanary/",
+  "repository": { "type": "git", "url": "git+https://github.com/mtcs9918/skillcanary.git" },
+  "bugs": { "url": "https://github.com/mtcs9918/skillcanary/issues" },
+  "type": "module",
+  "bin": {
+    "skillcanary": "./bin/skillcanary.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "site",
+    "examples",
+    "action.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node bin/skillcanary.js check examples/risky-skill",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "ai-agents",
+    "security",
+    "release-gate"
+  ],
+  "license": "MIT"
+}

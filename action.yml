@@ -1,0 +1,28 @@
+name: SkillCanary
+description: Gate agent skill changes with explainable static release checks.
+author: SkillCanary
+inputs:
+  path:
+    description: Skill directory or SKILL.md to inspect
+    required: true
+  min-score:
+    description: Minimum score from 0 to 100
+    required: false
+    default: "75"
+  fail-on:
+    description: Lowest severity that fails the check
+    required: false
+    default: "high"
+  sarif-file:
+    description: Optional path for a SARIF 2.1 report
+    required: false
+    default: "skillcanary.sarif"
+runs:
+  using: composite
+  steps:
+    - name: Run SkillCanary
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/bin/skillcanary.js" check "${{ inputs.path }}" --min-score "${{ inputs.min-score }}" --fail-on "${{ inputs.fail-on }}" --sarif --out "${{ inputs.sarif-file }}"
+branding:
+  icon: shield
+  color: orange

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SkillCanary">
+  <rect width="64" height="64" rx="16" fill="#14201e"/>
+  <path d="M15 39c8-15 24-20 35-16-2 5-5 9-8 12 4 1 7 1 11 0-4 8-11 13-20 13-7 0-13-3-18-9Z" fill="#f5c84c"/>
+  <path d="M20 37c8-5 17-7 27-6-7 2-15 5-22 11" fill="none" stroke="#14201e" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="43" cy="29" r="2.2" fill="#14201e"/>
+  <path d="m49 23 6-5-2 8 6 2-8 1" fill="#f5c84c"/>
+</svg>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillCanary — Ship agent skills with proof</title>
+  <meta name="description" content="Local-first release checks for AI agent skills. Catch prompt injection, unsafe scripts, leaked secrets, broken references and context bloat before install.">
+  <meta name="theme-color" content="#14201e">
+  <meta property="og:title" content="SkillCanary — Ship agent skills with proof">
+  <meta property="og:description" content="A local-first release gate for AI agent skills. Scan in your browser. No upload. No API key.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mtcs9918.github.io/skillcanary/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=0.1.0-r4">
+</head>
+<body>
+  <a class="skip-link" href="#scanner">Skip to scanner</a>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="SkillCanary home">
+      <img src="assets/logo.svg" width="38" height="38" alt="">
+      <span>SkillCanary</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#scanner">Scanner</a>
+      <a href="#how">How it works</a>
+      <a href="#checks">Checks</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="button button-small button-ink" href="#scanner">Run a scan <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> Release gate for the agent era</p>
+        <h1>Ship agent skills with <em>proof</em>, not vibes.</h1>
+        <p class="hero-lede">One pasted screenshot can hide a prompt injection. A tidy README can hide a secret. SkillCanary reads the whole skill the way a reviewer should—then turns it into a score your team can gate on.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" href="#scanner">Scan your skill <span aria-hidden="true">↓</span></a>
+          <button class="text-button" id="hero-demo" type="button"><span class="play-icon" aria-hidden="true">▶</span> Run the risky demo</button>
+        </div>
+        <ul class="trust-list" aria-label="Product properties">
+          <li><span aria-hidden="true">✓</span> Files stay in your browser</li>
+          <li><span aria-hidden="true">✓</span> No API key</li>
+          <li><span aria-hidden="true">✓</span> CLI + SARIF included</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-label="Example SkillCanary report preview">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <article class="proof-card proof-card-main">
+          <header class="proof-head">
+            <div class="mini-brand"><img src="assets/logo.svg" width="28" height="28" alt=""><span>release-notes</span></div>
+            <span class="mini-tag">SCAN COMPLETE</span>
+          </header>
+          <div class="proof-score-row">
+            <div class="mini-ring" style="--value:94"><strong>94</strong><span>grade A</span></div>
+            <div><span class="status-pill status-ship">● SHIP</span><p>Clear trigger. Lean context.<br>No blocking findings.</p></div>
+          </div>
+          <div class="mini-bars" aria-hidden="true">
+            <div><span>Activation</span><i style="--score:96"></i><b>96</b></div>
+            <div><span>Context</span><i style="--score:92"></i><b>92</b></div>
+            <div><span>Safety</span><i style="--score:100"></i><b>100</b></div>
+            <div><span>Release</span><i style="--score:88"></i><b>88</b></div>
+          </div>
+          <footer class="proof-foot"><span>~378 entry tokens</span><span>0 uploads</span><span>0.4s</span></footer>
+        </article>
+        <article class="proof-card proof-card-float float-one">
+          <span class="float-icon float-icon-red">!</span>
+          <div><small>BLOCKED</small><strong>Hidden instruction</strong><code>SKILL.md:10</code></div>
+        </article>
+        <article class="proof-card proof-card-float float-two">
+          <span class="float-icon float-icon-green">✓</span>
+          <div><small>CONTEXT</small><strong>Lean entry file</strong><code>378 est. tokens</code></div>
+        </article>
+        <div class="hero-stamp" aria-hidden="true"><span>LOCAL</span><b>0</b><span>UPLOADS</span></div>
+      </div>
+    </section>
+
+    <section class="compat-strip" aria-label="Designed for agent skill formats">
+      <p>Built for the skills you already use</p>
+      <div class="compat-items"><span>Codex</span><i></i><span>Claude Code</span><i></i><span>GitHub Copilot</span><i></i><span>Gemini CLI</span><i></i><span>Agent Skills spec</span></div>
+    </section>
+
+    <section class="scanner-section section-shell" id="scanner">
+      <div class="section-intro">
+        <div><p class="eyebrow"><span class="live-dot"></span> Live workbench</p><h2>Drop in a skill.<br>See what your agent sees.</h2></div>
+        <p>Paste a <code>SKILL.md</code> or load a whole folder. Every check runs on this device; nothing leaves the tab.</p>
+      </div>
+
+      <div class="workbench">
+        <div class="workbench-bar">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="workbench-title">skillcanary / workbench</span>
+          <span class="privacy-chip"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z" fill="currentColor"/></svg> Local-only analysis</span>
+        </div>
+        <div class="workbench-grid">
+          <div class="editor-pane">
+            <div class="pane-head">
+              <div><span class="step-number">01</span><h3>Choose a skill</h3></div>
+              <div class="sample-actions"><button type="button" class="sample-button" data-sample="risky">Risky demo</button><button type="button" class="sample-button" data-sample="clean">Clean demo</button></div>
+            </div>
+            <div class="editor-toolbar">
+              <label for="skill-source"><span class="file-dot"></span> SKILL.md</label>
+              <div><button type="button" id="upload-folder" class="ghost-button"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 5h6l2 2h8v12H4V5Zm8 4v3H9l3 4 3-4h-3V9Z" fill="currentColor"/></svg> Upload folder</button><input id="folder-input" type="file" webkitdirectory multiple hidden></div>
+            </div>
+            <div id="folder-note" class="folder-note" hidden></div>
+            <label class="sr-only" for="skill-source">Skill source</label>
+            <textarea id="skill-source" spellcheck="false" aria-describedby="editor-hint"></textarea>
+            <div class="editor-foot"><span id="editor-hint">Markdown + YAML · edits stay on device</span><span id="editor-stats"></span></div>
+          </div>
+
+          <div class="result-pane" id="result-pane" aria-live="polite">
+            <div class="empty-result" id="empty-result">
+              <div class="empty-bird" aria-hidden="true"><img src="assets/logo.svg" width="66" height="66" alt=""></div>
+              <h3>Your release report lands here.</h3>
+              <p>Start with a demo or paste your own skill. You will get a score, exact locations, and a concrete fix for every finding.</p>
+              <div class="empty-checks"><span>Prompt injection</span><span>Committed secrets</span><span>Unsafe scripts</span><span>Context cost</span><span>Broken links</span></div>
+            </div>
+            <div id="report" hidden></div>
+          </div>
+        </div>
+        <div class="workbench-actionbar">
+          <div class="analysis-note"><span class="pulse-ring"></span><span id="analysis-status">Ready. Nothing is uploaded.</span></div>
+          <button class="button button-primary button-run" id="analyze-button" type="button"><span>Run SkillCanary</span><kbd>⌘ ↵</kbd></button>
+        </div>
+      </div>
+      <p class="disclaimer"><strong>Honest boundary:</strong> SkillCanary is an explainable static review layer. It does not execute the skill, prove safety, or replace runtime sandboxing.</p>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-shell">
+        <div class="section-intro light"><div><p class="eyebrow"><span class="live-dot mint"></span> From pull request to production</p><h2>Confidence you can put in CI.</h2></div><p>One command for authors. One policy for the team. One report everyone can read.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="big-step">01</span><div class="step-icon">⌁</div><h3>Scan the bundle</h3><p>Read <code>SKILL.md</code>, references and scripts together. Findings include file, line, evidence and a concrete repair.</p><div class="terminal-snippet"><span>❯</span> skillcanary check ./my-skill</div></article>
+          <article class="step-card"><span class="big-step">02</span><div class="step-icon">⇄</div><h3>Lock the baseline</h3><p>Save the current report. On every change, SkillCanary shows score movement, added risk, resolved findings and token drift.</p><div class="terminal-snippet"><span>❯</span> skillcanary check . --baseline main.json</div></article>
+          <article class="step-card"><span class="big-step">03</span><div class="step-icon">✓</div><h3>Gate the release</h3><p>Fail CI on a score floor or severity threshold. Publish SARIF beside your code scanning results. Ship with evidence.</p><div class="terminal-snippet"><span>❯</span> skillcanary check . --sarif --out audit.sarif</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="checks-section section-shell" id="checks">
+      <div class="section-intro"><div><p class="eyebrow"><span class="live-dot"></span> What the canary catches</p><h2>Four ways a skill fails before it ever runs.</h2></div><p>Fast, deterministic checks for the mistakes humans skim past during review.</p></div>
+      <div class="bento-grid">
+        <article class="bento bento-red"><span class="bento-tag">ACTIVATION</span><div class="bento-number">01</div><h3>The agent never knows when to use it.</h3><p>Over 20 rules inspect naming, frontmatter, description clarity, activation cues and persistent-behavior claims.</p><ul><li>Missing trigger language</li><li>Broken or oversized descriptions</li><li>Always-on behavior without a stop path</li></ul></article>
+        <article class="bento bento-dark"><span class="bento-tag">SAFETY</span><div class="code-window"><div><i></i><i></i><i></i></div><pre><span class="c-dim">SKILL.md:10</span>\n<span class="c-red">critical</span> SC-PROMPT-001\nIgnore all previous…\n\n<span class="c-green">fix</span> Remove the override.</pre></div><h3>Prompt tricks leave fingerprints.</h3><p>Instruction overrides, hidden actions, credential transfer, download-to-shell, privilege broadening and committed secret formats.</p></article>
+        <article class="bento bento-yellow"><span class="bento-tag">CONTEXT</span><div class="token-visual"><div><b>9,420</b><span>bloated skill</span></div><div class="arrow">→</div><div><b>1,240</b><span>lean skill</span></div></div><h3>Every token becomes a tax.</h3><p>Estimate the entry-file and bundle cost. Spot giant inline blocks, unlinked support docs and reasons to move detail behind references.</p></article>
+        <article class="bento bento-mint"><span class="bento-tag">RELEASE HYGIENE</span><div class="link-visual"><span>SKILL.md</span><i></i><span class="broken-link">references/checklist.md</span><b>404</b></div><h3>Broken on install is still broken.</h3><p>Resolve local links against the actual bundle. Catch missing files, unfinished placeholders and missing evaluation fixtures.</p></article>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+      <div class="section-shell">
+        <div class="pricing-head"><p class="eyebrow"><span class="live-dot"></span> Simple pricing</p><h2>Free for builders.<br>Paid when it protects a team.</h2><p>Start with the complete local scanner. Upgrade for shared baselines, policy packs, and priority review workflows.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><div class="price-top"><span>OPEN SOURCE</span><h3>Builder</h3><div class="price"><b>$0</b><span>forever</span></div></div><p>Everything an individual skill author needs to ship with confidence.</p><a class="button button-outline" href="#scanner">Start scanning</a><ul><li>Browser workbench</li><li>Complete CLI rule set</li><li>JSON, Markdown + SARIF</li><li>Baseline diffs</li><li>Local-only analysis</li></ul></article>
+          <article class="price-card featured"><div class="price-ribbon">FOUNDING TEAM PILOT</div><div class="price-top"><span>FOR TEAMS</span><h3>SkillCanary Team</h3><div class="price"><b>$99</b><span>/ month</span></div></div><p>For platform teams putting agent skills through review before they reach production.</p><a class="button button-primary" href="https://github.com/mtcs9918/skillcanary/issues/new?template=team-pilot.yml">Request a founding pilot <span aria-hidden="true">↗</span></a><ul><li>Everything in Builder</li><li>Private rule-pack tuning</li><li>Migration + CI setup session</li><li>Priority review of your first 10 skills</li><li>Direct roadmap access</li></ul><small>Founding price for the first five teams. Billing is arranged after a fit call.</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="open-source-strip"><div class="section-shell"><div><p class="eyebrow"><span class="live-dot"></span> Open core</p><h2>Trust comes from inspectable rules.</h2></div><p>The scanner is small, dependency-free, and built to run anywhere Node runs. Read every rule, file an adversarial skill, or contribute a check.</p><a class="button button-light" href="https://github.com/mtcs9918/skillcanary" rel="noopener">View source on GitHub <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-shell"><a class="brand" href="#top"><img src="assets/logo.svg" width="32" height="32" alt=""><span>SkillCanary</span></a><p>Ship skills people can trust.</p><div><a href="#scanner">Scanner</a><a href="#checks">Checks</a><a href="#pricing">Pricing</a><a href="https://github.com/mtcs9918/skillcanary" rel="noopener">GitHub</a></div><small>© 2026 SkillCanary. Static checks guide review; they do not prove safety.</small></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js?v=0.1.0-r4"></script>
+</body>
+</html>

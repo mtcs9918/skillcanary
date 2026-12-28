@@ -1,0 +1,12 @@
+{
+  "name": "SkillCanary — Agent Skill Release Gate",
+  "short_name": "SkillCanary",
+  "description": "Local-first release checks for AI agent skills.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#14201e",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

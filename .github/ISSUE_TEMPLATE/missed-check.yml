@@ -1,0 +1,29 @@
+name: Missed check or false positive
+description: Share a sanitized SkillCanary rule gap
+title: "Check: "
+labels: ["rule-gap"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Missed dangerous or incomplete pattern
+        - False positive
+        - Context estimate problem
+        - Crash or output problem
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal sanitized reproduction
+      description: Remove real secrets, customer names, and private paths before posting.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and why
+    validations:
+      required: true

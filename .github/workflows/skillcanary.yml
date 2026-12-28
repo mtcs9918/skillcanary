@@ -1,0 +1,32 @@
+name: SkillCanary
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the clean example
+        run: node bin/skillcanary.js check examples/clean-skill --min-score 85 --fail-on medium
+      - name: Run tests
+        run: node --test
+      - name: Generate SARIF for the review example
+        if: always()
+        run: node bin/skillcanary.js check examples/risky-skill --sarif --out skillcanary.sarif || true
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: skillcanary.sarif
+          category: skillcanary
