@@ -2,6 +2,7 @@ name: Team pilot request
 description: Request a founding SkillCanary Team pilot
 title: "Team pilot: "
 labels: ["team-pilot"]
+assignees: ["mtcs9918"]
 body:
   - type: markdown
     attributes:
